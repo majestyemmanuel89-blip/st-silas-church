@@ -1,0 +1,304 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>St. Elias Anglican Church — Eneka Deanery</title>
+  <meta name="description" content="St. Elias Anglican Church Eneka Deanery — Home, About Us, Daily Bible Passage, Events & Contact" />  <style>
+    :root{
+      --bg:#ffffff;
+      --muted:#6b7280;
+      --accent:#0ea5e9; /* sky-blue */
+      --accent-2:#0369a1; /* deep blue */
+      --card:#f8fafc;
+      --glass: rgba(255,255,255,0.6);
+      --round:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); color:#0f172a}
+
+    /* Layout */
+    .site{min-height:100vh;display:flex;flex-direction:column}
+    header{position:sticky;top:0;background:linear-gradient(90deg,rgba(255,255,255,0.95),rgba(255,255,255,0.85));backdrop-filter:blur(6px);border-bottom:1px solid #eef2f7;z-index:40}
+    .container{max-width:1000px;margin:0 auto;padding:18px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(180deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px}
+    nav ul{display:flex;gap:12px;margin:0;padding:0;list-style:none}
+    nav a{color:var(--accent-2);text-decoration:none;padding:8px 10px;border-radius:8px}
+    nav a:hover{background:rgba(14,165,233,0.08)}
+    .cta{background:var(--accent);color:white;padding:8px 12px;border-radius:10px;text-decoration:none}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start;padding:28px 0}
+    .card{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.04);}
+    .hero-left h1{margin:0 0 8px;font-size:28px}
+    .hero-left p{margin:0;color:var(--muted)}
+
+    /* Floating Bible panel */
+    .verse-panel{position:sticky;top:84px;align-self:start}
+    .verse-panel .verse{background:linear-gradient(180deg, #ffffff, #f8fdff); padding:16px;border-radius:12px; border:1px solid rgba(3,105,161,0.06)}
+    .verse-quote{font-size:15px;margin:0 0 10px;color:#0f172a}
+    .verse-ref{font-size:13px;color:var(--muted)}
+    .verse-actions{display:flex;gap:8px;margin-top:12px}
+    .btn{display:inline-block;padding:8px 10px;border-radius:10px;border:none;cursor:pointer;background:var(--accent);color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(3,105,161,0.08);color:var(--accent-2)}
+
+    /* Sections */
+    section{padding:28px 0}
+    h2.section-title{margin:0 0 12px;font-size:20px}
+
+    /* About */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .about-grid img{width:100%;border-radius:10px;object-fit:cover}
+
+    /* Events */
+    .events-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .event{padding:14px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid #eef6fb}
+    .event time{display:block;color:var(--accent-2);font-weight:600}
+    .event p{margin:8px 0 0;color:var(--muted)}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 300px;gap:16px}
+    .contact-card{padding:16px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid #eef6fb}
+    .field{display:flex;flex-direction:column;margin-bottom:10px}
+    .field label{font-size:13px;color:var(--muted);margin-bottom:6px}
+    .field input,.field textarea{padding:10px;border-radius:8px;border:1px solid #e6eef6}
+
+    footer{padding:18px 0;border-top:1px solid #eef2f7;margin-top:auto}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .verse-panel{position:static}
+      .contact-grid{grid-template-columns:1fr}
+      .about-grid{grid-template-columns:1fr}
+      nav ul{display:none}
+      .mobile-nav-toggle{display:block}
+    }
+    @media (max-width:480px){
+      .brand .site-name{display:none}
+      .logo{width:40px;height:40px}
+      .hero-left h1{font-size:22px}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .row{display:flex;gap:10px;align-items:center}
+    .center{display:flex;align-items:center;justify-content:center}
+  </style></head>
+<body>
+<div class="site">
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">SE</div>
+        <div>
+          <div class="site-name" style="font-weight:700">St. Elias Anglican Church</div>
+          <div class="muted" style="font-size:12px">Eneka Deanery</div>
+        </div>
+      </div><nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="row">
+    <a class="cta" href="#contact">Contact Us</a>
+  </div>
+</div>
+
+  </header>  <main class="container" id="home">
+    <div class="hero">
+      <div class="hero-left card">
+        <h1>Welcome to St. Elias Anglican Church</h1>
+        <p class="muted">A warm community of faith at Eneka Deanery. Join our services and activities — all are welcome.</p><section style="margin-top:18px">
+      <h2 class="section-title">Quick Links</h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn-ghost" href="#about">About Us</a>
+        <a class="btn-ghost" href="#events">Upcoming Events</a>
+        <a class="btn" id="verse-button">New Verse</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">About Us</h2>
+      <div class="about-grid">
+        <div>
+          <p class="muted">St.silas Anglican Church in Eneka is committed to worship, community service and discipleship. Our doors are open every Sunday for worship and during the week for fellowship groups. We celebrate Christ-centred growth through prayer, teaching, and outreach.</p>
+
+          <p style="margin-top:8px">Our mission: <strong>To love God, serve people, and grow disciples.</strong></p>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1531344279840-6fc6d6a06a5c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="church"/>
+        </div>
+      </div>
+    </section>
+
+    <section id="events" style="margin-top:18px">
+      <h2 class="section-title">Upcoming Events</h2>
+      <div class="events-grid">
+        <article class="event">
+          <time>Sunday Service — Weekly</time>
+          <div style="font-weight:600;margin-top:6px">Sundays • 9:00 AM</div>
+          <p class="muted">Join us for worship and holy communion every Sunday.</p>
+        </article>
+
+        <article class="event">
+          <time>Bible Study — Tuesdays</time>
+          <div style="font-weight:600;margin-top:6px">Tuesdays • 6:00 PM</div>
+          <p class="muted">Midweek Bible study and prayer session (online & in-person).</p>
+        </article>
+
+        <article class="event">
+          <time>Youth Fellowship — Fridays</time>
+          <div style="font-weight:600;margin-top:6px">Fridays • 5:30 PM</div>
+          <p class="muted">Young people meet for fellowship, worship and outreach.</p>
+        </article>
+
+        <article class="event">
+          <time>Thanksgiving Service — Monthly</time>
+          <div style="font-weight:600;margin-top:6px">Last Sunday of the month • 4:00 PM</div>
+          <p class="muted">Special thanksgiving service with guest speakers and testimonies.</p>
+        </article>
+      </div>
+    </section>
+
+  </div>
+
+  <aside class="verse-panel">
+    <div class="verse card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:13px;color:var(--muted);">Daily Bible Passage</div>
+          <div style="font-weight:700">Random verse</div>
+        </div>
+        <div style="font-size:12px;color:var(--muted)">St. Elias</div>
+      </div>
+
+      <p class="verse-quote" id="verseText">Loading verse...</p>
+      <div class="verse-ref" id="verseRef">—</div>
+
+      <div class="verse-actions">
+        <button class="btn" id="newVerse">Another Verse</button>
+        <button class="btn-ghost" id="copyVerse">Copy</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section id="contact" style="margin-top:10px">
+  <h2 class="section-title">Contact Us</h2>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-card card">
+        <p style="margin:0 0 8px">Reach out to us for prayer requests, enquiries or information about services.</p>
+        <p class="muted">Phone: <strong>+234 000 000 0000</strong></p>
+        <p class="muted">Email: <strong>steliaseneka@example.com</strong></p>
+        <p class="muted">Address: <strong>St. Elias Church Building, Eneka</strong></p>
+
+        <div style="margin-top:12px">
+          <a class="btn" href="tel:+2340000000000">Call</a>
+          <a class="btn-ghost" href="mailto:steliaseneka@example.com">Email</a>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="contact-card card">
+        <form id="contactForm">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" placeholder="Full name" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Write a short message"></textarea>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button type="submit" class="btn">Send</button>
+            <button type="button" class="btn-ghost" id="clearForm">Clear</button>
+          </div>
+          <p class="muted" style="margin-top:8px;font-size:12px">Note: This demo contact form does not send messages from the static site. Use a form backend or mailto link to receive messages.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>  <footer>
+    <div class="container center small">© <span id="year"></span> St. Elias Anglican Church — Eneka Deanery. All rights reserved.</div>
+  </footer>
+</div><script>
+  // sample verses array (short selection). Replace or expand with more verses or external API later.
+  const VERSES = [
+    {ref: 'John 3:16', text: 'For God so loved the world that he gave his only Son, that whoever believes in him should not perish but have eternal life.'},
+    {ref: 'Psalm 23:1-2', text: 'The Lord is my shepherd; I shall not want. He makes me lie down in green pastures.'},
+    {ref: 'Philippians 4:6-7', text: 'Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God.'},
+    {ref: 'Romans 8:28', text: 'And we know that in all things God works for the good of those who love him, who have been called according to his purpose.'},
+    {ref: 'Proverbs 3:5-6', text: 'Trust in the Lord with all your heart, and do not lean on your own understanding.'},
+    {ref: 'Matthew 11:28', text: 'Come to me, all who labor and are heavy laden, and I will give you rest.'},
+    {ref: 'Hebrews 11:1', text: 'Now faith is the assurance of things hoped for, the conviction of things not seen.'},
+    {ref: 'Isaiah 41:10', text: 'Fear not, for I am with you; be not dismayed, for I am your God.'}
+  ];
+
+  function randomVerse(){
+    return VERSES[Math.floor(Math.random()*VERSES.length)];
+  }
+
+  function showVerse(v){
+    document.getElementById('verseText').textContent = '"' + v.text + '"';
+    document.getElementById('verseRef').textContent = v.ref;
+  }
+
+  // init
+  document.addEventListener('DOMContentLoaded', ()=>{
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // show a verse
+    showVerse(randomVerse());
+
+    document.getElementById('newVerse').addEventListener('click', ()=>{
+      showVerse(randomVerse());
+    });
+
+    document.getElementById('verse-button').addEventListener('click', ()=>{
+      showVerse(randomVerse());
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+
+    document.getElementById('copyVerse').addEventListener('click', async ()=>{
+      const txt = document.getElementById('verseText').textContent + ' — ' + document.getElementById('verseRef').textContent;
+      try{
+        await navigator.clipboard.writeText(txt);
+        alert('Verse copied to clipboard');
+      }catch(e){
+        // fallback
+        const el = document.createElement('textarea'); el.value = txt; document.body.appendChild(el); el.select(); document.execCommand('copy'); el.remove();
+        alert('Verse copied to clipboard');
+      }
+    });
+
+    // simple contact form handling (demo only)
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value || 'Anonymous';
+      const email = document.getElementById('email').value || 'no-reply';
+      const msg = document.getElementById('message').value || '';
+      alert('Thank you ' + name + '! (This is a demo — to actually send messages connect a backend.)');
+      document.getElementById('contactForm').reset();
+    });
+    document.getElementById('clearForm').addEventListener('click', ()=>document.getElementById('contactForm').reset());
+  });
+</script></body>
+</html>
